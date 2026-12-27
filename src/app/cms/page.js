@@ -455,64 +455,62 @@ export default function CmsPage() {
   const activeNavItem = NAV_GROUPS.flatMap((g) => g.items).find((i) => i.id === tab);
 
   const SidebarContent = (
-    <div className="flex h-full flex-col justify-between bg-[#0D0E10] border-r border-white/10 p-4">
-      <div className="space-y-6">
-        <div className="flex items-center justify-between px-2 pt-1">
-          <TechayaskLogo dark size="sm" />
-          <button
-            type="button"
-            onClick={() => setSidebarOpen(false)}
-            className="lg:hidden rounded-lg p-1.5 text-zinc-400 hover:bg-white/10"
-          >
-            <X className="h-4 w-4" />
-          </button>
-        </div>
-
-        <div className="space-y-5">
-          {NAV_GROUPS.map((group) => (
-            <div key={group.title} className="space-y-1.5">
-              <div className="px-3 text-[10px] font-extrabold uppercase tracking-[0.18em] text-zinc-500">
-                {group.title}
-              </div>
-              {group.items.map((item) => {
-                const active = tab === item.id;
-                const badge = item.badgeKey ? stats[item.badgeKey] : 0;
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => {
-                      setTab(item.id);
-                      setSidebarOpen(false);
-                    }}
-                    className={`flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-xs font-bold transition-all cursor-pointer ${
-                      active
-                        ? 'ta-lime-btn shadow-md shadow-[#5CE614]/20'
-                        : 'text-zinc-300 hover:bg-white/5 hover:text-white'
-                    }`}
-                  >
-                    <span className="inline-flex items-center gap-2.5">
-                      <item.icon className="h-4 w-4" />
-                      {item.label}
-                    </span>
-                    {badge > 0 && (
-                      <span
-                        className={`rounded-full px-2 py-0.5 text-[10px] font-extrabold ${
-                          active ? 'bg-black text-[#65F31B]' : 'bg-[#5CE614]/20 text-[#65F31B]'
-                        }`}
-                      >
-                        {badge}
-                      </span>
-                    )}
-                  </button>
-                );
-              })}
-            </div>
-          ))}
-        </div>
+    <div className="flex h-full flex-col bg-[#0D0E10] border-r border-white/10 p-4 overflow-hidden">
+      <div className="flex items-center justify-between px-2 pt-1 pb-5 shrink-0">
+        <TechayaskLogo dark size="sm" />
+        <button
+          type="button"
+          onClick={() => setSidebarOpen(false)}
+          className="lg:hidden rounded-lg p-1.5 text-zinc-400 hover:bg-white/10"
+        >
+          <X className="h-4 w-4" />
+        </button>
       </div>
 
-      <div className="space-y-2 border-t border-white/10 pt-4">
+      <div className="flex-1 overflow-y-auto no-scrollbar space-y-5 pr-0.5">
+        {NAV_GROUPS.map((group) => (
+          <div key={group.title} className="space-y-1.5">
+            <div className="px-3 text-[10px] font-extrabold uppercase tracking-[0.18em] text-zinc-500">
+              {group.title}
+            </div>
+            {group.items.map((item) => {
+              const active = tab === item.id;
+              const badge = item.badgeKey ? stats[item.badgeKey] : 0;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => {
+                    setTab(item.id);
+                    setSidebarOpen(false);
+                  }}
+                  className={`flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-xs font-bold transition-all cursor-pointer ${
+                    active
+                      ? 'ta-lime-btn shadow-md shadow-[#5CE614]/20'
+                      : 'text-zinc-300 hover:bg-white/5 hover:text-white'
+                  }`}
+                >
+                  <span className="inline-flex items-center gap-2.5">
+                    <item.icon className="h-4 w-4" />
+                    {item.label}
+                  </span>
+                  {badge > 0 && (
+                    <span
+                      className={`rounded-full px-2 py-0.5 text-[10px] font-extrabold ${
+                        active ? 'bg-black text-[#65F31B]' : 'bg-[#5CE614]/20 text-[#65F31B]'
+                      }`}
+                    >
+                      {badge}
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+        ))}
+      </div>
+
+      <div className="shrink-0 space-y-2 border-t border-white/10 pt-4 mt-4">
         <div className="rounded-xl bg-white/[0.03] px-3 py-2 text-[11px] text-zinc-400">
           <div className="truncate font-bold text-white">{user.email}</div>
           <div className="text-[10px] text-[#65F31B]">Cloudinary · MongoDB Connected</div>
@@ -537,7 +535,7 @@ export default function CmsPage() {
   );
 
   return (
-    <div className="min-h-screen bg-[#0A0A0A] text-white flex">
+    <div className="h-[100dvh] w-full overflow-hidden bg-[#0A0A0A] text-white flex">
       {toast && (
         <div className="fixed bottom-5 right-5 z-50 rounded-xl border border-[#5CE614] bg-[#0A0A0A] px-4 py-3 text-xs font-bold text-[#65F31B] shadow-2xl">
           {toast}
@@ -545,7 +543,7 @@ export default function CmsPage() {
       )}
 
       {/* Desktop Fixed Sidebar */}
-      <aside className="hidden lg:block w-64 shrink-0 sticky top-0 h-screen">{SidebarContent}</aside>
+      <aside className="hidden lg:block w-64 shrink-0 h-full">{SidebarContent}</aside>
 
       {/* Mobile Drawer Sidebar */}
       {sidebarOpen && (
@@ -556,9 +554,9 @@ export default function CmsPage() {
       )}
 
       {/* Main Content Area */}
-      <div className="flex-1 min-w-0 flex flex-col">
+      <div className="flex-1 min-w-0 h-full flex flex-col overflow-hidden">
         {/* Top Bar */}
-        <header className="sticky top-0 z-30 flex items-center justify-between gap-4 border-b border-white/10 bg-[#0A0A0A]/90 px-4 sm:px-8 py-4 backdrop-blur-md">
+        <header className="shrink-0 z-30 flex items-center justify-between gap-4 border-b border-white/10 bg-[#0A0A0A]/95 px-4 sm:px-8 py-4 backdrop-blur-md">
           <div className="flex items-center gap-3">
             <button
               type="button"
@@ -585,7 +583,8 @@ export default function CmsPage() {
         </header>
 
         {/* Active Module View */}
-        <div className="flex-1 p-4 sm:p-8 max-w-7xl w-full mx-auto">
+        <main className="flex-1 overflow-y-auto">
+          <div className="p-4 sm:p-8 max-w-7xl w-full mx-auto">
           {tab === 'overview' && <DashboardOverview data={data} onNavigate={setTab} />}
 
           {tab === 'leads' && (
@@ -1309,7 +1308,8 @@ export default function CmsPage() {
               </div>
             </div>
           )}
-        </div>
+          </div>
+        </main>
       </div>
     </div>
   );
