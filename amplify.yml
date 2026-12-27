@@ -6,7 +6,7 @@ frontend:
         - npm ci
     build:
       commands:
-        - env | grep -E '^(MONGODB_URI|JWT_SECRET|SECURE_COOKIE|CLOUDINARY_CLOUD_NAME|CLOUDINARY_API_KEY|CLOUDINARY_API_SECRET)=' >> .env.production || true
+        - env | grep -E '^(MONGODB_URI|JWT_SECRET|SECURE_COOKIE|CLOUDINARY_CLOUD_NAME|CLOUDINARY_API_KEY|CLOUDINARY_API_SECRET|NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION)=' >> .env.production || true
         - npm run build
   artifacts:
     baseDirectory: .next
