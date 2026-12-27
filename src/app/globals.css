@@ -1,0 +1,164 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --ta-black: #0A0A0A;
+    --ta-carbon: #121316;
+    --ta-white: #FFFFFF;
+    --ta-surface: #F7F9F8;
+    --ta-lime: #5CE614;
+    --ta-lime-bright: #65F31B;
+    --ta-lime-dark: #43B808;
+  }
+
+  html, body {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  body {
+    font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #FFFFFF;
+    color: #0F172A;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-jakarta), var(--font-inter), sans-serif;
+    letter-spacing: -0.025em;
+  }
+
+  .font-mono-code {
+    font-family: var(--font-mono), monospace;
+  }
+}
+
+.bg-dark-circuit-grid {
+  background-color: #0A0A0A;
+  background-image:
+    linear-gradient(to right, rgba(92, 230, 20, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(92, 230, 20, 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.bg-white-watermark {
+  background-color: #FFFFFF;
+  background-image: radial-gradient(rgba(15, 23, 42, 0.045) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.ta-lime-btn {
+  background: linear-gradient(135deg, #65F31B 0%, #4FD40E 100%);
+  color: #0A0A0A;
+}
+
+.ta-lime-btn:hover {
+  background: linear-gradient(135deg, #74FF2E 0%, #5CE614 100%);
+}
+
+.brand-gradient-text {
+  background: linear-gradient(135deg, #65F31B 0%, #3AD40B 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes heroRise {
+  0% {
+    opacity: 0;
+    transform: translateY(24px);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes circuitPulse {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 0.55; }
+}
+
+@keyframes tabFadeSlide {
+  0% { opacity: 0; transform: translateX(12px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes marqueeLeft {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes marqueeRight {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0%); }
+}
+
+@keyframes handWave {
+  0% { transform: rotate(0deg); }
+  20% { transform: rotate(12deg); }
+  40% { transform: rotate(-9deg); }
+  60% { transform: rotate(10deg); }
+  80% { transform: rotate(-6deg); }
+  100% { transform: rotate(0deg); }
+}
+
+@keyframes emojiWave {
+  0%, 100% { transform: rotate(0deg); }
+  20% { transform: rotate(22deg); }
+  40% { transform: rotate(-14deg); }
+  60% { transform: rotate(20deg); }
+  80% { transform: rotate(-8deg); }
+}
+
+.animate-hero-1 { animation: heroRise 0.65s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.animate-hero-2 { animation: heroRise 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both; }
+.animate-hero-3 { animation: heroRise 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both; }
+.animate-hero-4 { animation: heroRise 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both; }
+.animate-hero-5 { animation: heroRise 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.42s both; }
+.animate-circuit-pulse { animation: circuitPulse 4.5s ease-in-out infinite; }
+.animate-tab-swap { animation: tabFadeSlide 0.35s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.animate-float-slow { animation: floatSlow 6s ease-in-out infinite; }
+
+.marquee-track-left { display: flex; width: max-content; animation: marqueeLeft 32s linear infinite; }
+.marquee-track-right { display: flex; width: max-content; animation: marqueeRight 36s linear infinite; }
+.marquee-track-left-slow { display: flex; width: max-content; animation: marqueeLeft 30s linear infinite; }
+
+.marquee-group:hover .marquee-track-left,
+.marquee-group:hover .marquee-track-right,
+.marquee-group:hover .marquee-track-left-slow {
+  animation-play-state: paused;
+}
+
+.mascot-group:hover .mascot-hand-wave,
+.mascot-group.is-waving .mascot-hand-wave {
+  animation: handWave 0.9s ease-in-out infinite;
+}
+
+.mascot-group:hover .mascot-emoji-wave,
+.mascot-group.is-waving .mascot-emoji-wave {
+  display: inline-block;
+  transform-origin: 70% 70%;
+  animation: emojiWave 0.85s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-hero-1, .animate-hero-2, .animate-hero-3, .animate-hero-4, .animate-hero-5,
+  .animate-circuit-pulse, .animate-tab-swap, .animate-float-slow,
+  .marquee-track-left, .marquee-track-right, .marquee-track-left-slow {
+    animation: none !important;
+  }
+}
