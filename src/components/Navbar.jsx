@@ -117,32 +117,41 @@ export default function Navbar({ onOpenConsultation }) {
       </div>
 
       {mobileOpen && (
-        <div className="lg:hidden border-t border-white/10 bg-[#0A0A0A] px-4 py-4 space-y-2">
+        <div className="lg:hidden border-t border-white/10 bg-[#0A0A0A]/98 backdrop-blur-xl px-4 py-4 space-y-1.5 shadow-2xl">
           {[
             { href: '/', label: 'Home' },
             { href: '/services', label: 'Services' },
             { href: '/work', label: 'Case Studies' },
             { href: '/about', label: 'About Us' },
             { href: '/contact', label: 'Contact' },
-          ].map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              onClick={() => setMobileOpen(false)}
-              className="block rounded-lg px-3 py-2.5 text-sm font-semibold text-zinc-200 hover:bg-white/5 hover:text-[#65F31B]"
-            >
-              {item.label}
-            </Link>
-          ))}
+          ].map((item) => {
+            const active =
+              item.href === '/' ? pathname === '/' : pathname?.startsWith(item.href);
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                onClick={() => setMobileOpen(false)}
+                className={`block rounded-xl px-3.5 py-2.5 text-sm font-bold transition-colors ${
+                  active
+                    ? 'bg-[#5CE614]/15 text-[#65F31B] border border-[#5CE614]/30'
+                    : 'text-zinc-200 hover:bg-white/5 hover:text-[#65F31B]'
+                }`}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
           <button
             type="button"
             onClick={() => {
               setMobileOpen(false);
               onOpenConsultation();
             }}
-            className="mt-2 w-full ta-lime-btn rounded-lg px-4 py-2.5 text-sm font-bold"
+            className="mt-3 w-full ta-lime-btn inline-flex items-center justify-center gap-1.5 rounded-xl px-4 py-3 text-sm font-extrabold"
           >
             Book Free Consultation
+            <ArrowUpRight className="h-4 w-4" />
           </button>
         </div>
       )}

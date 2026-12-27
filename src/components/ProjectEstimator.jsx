@@ -52,27 +52,27 @@ export default function ProjectEstimator({ onLockEstimate }) {
     <div className="relative overflow-hidden rounded-3xl border-2 border-[#5CE614]/40 bg-[#0A0A0A] p-5 sm:p-10 shadow-2xl text-white">
       <DarkCircuitLayer />
 
-      <div className="relative grid gap-8 lg:gap-10 lg:grid-cols-12 items-start">
-        <Reveal variant="slide-right" duration={700} className="lg:col-span-7 space-y-6">
-          <div>
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#5CE614]/40 bg-[#5CE614]/15 px-3 py-1 text-xs font-bold text-[#65F31B]">
+      <div className="relative grid gap-7 lg:gap-10 lg:grid-cols-12 items-start">
+        <Reveal variant="slide-right" duration={700} className="lg:col-span-7 space-y-5 sm:space-y-6">
+          <div className="text-center lg:text-left">
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#5CE614]/40 bg-[#5CE614]/15 px-3 py-1 text-[11px] sm:text-xs font-bold text-[#65F31B]">
               <Calculator className="h-3.5 w-3.5" />
               Transparent Scope Estimator
             </span>
-            <h3 className="mt-3 text-2xl sm:text-3xl font-extrabold text-white">
+            <h3 className="mt-3 text-[1.5rem] leading-tight sm:text-3xl font-extrabold text-white">
               Estimate Your Build Timeline &amp; Budget Instantly
             </h3>
-            <p className="mt-2 text-sm text-zinc-400">
+            <p className="mt-2 text-[13px] sm:text-sm text-zinc-400">
               No hidden agency fees. Pick your core project type and add-ons for a realistic INR
               range before we talk.
             </p>
           </div>
 
           <div>
-            <p className="text-xs font-bold uppercase tracking-wider text-zinc-400 mb-3">
+            <p className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-zinc-400 mb-2.5 sm:mb-3">
               1. Select Core Solution
             </p>
-            <div className="grid gap-3 sm:grid-cols-2">
+            <div className="grid gap-2.5 sm:gap-3 sm:grid-cols-2">
               {PROJECT_TYPES.map((type) => {
                 const active = selectedType.id === type.id;
                 return (
@@ -80,14 +80,16 @@ export default function ProjectEstimator({ onLockEstimate }) {
                     key={type.id}
                     type="button"
                     onClick={() => setSelectedType(type)}
-                    className={`rounded-xl border p-4 text-left transition-all cursor-pointer ${
+                    className={`rounded-xl border px-3.5 py-3 sm:p-4 text-left transition-all cursor-pointer ${
                       active
                         ? 'border-[#5CE614] bg-[#5CE614]/15 text-white shadow-lg shadow-[#5CE614]/10'
                         : 'border-white/15 bg-white/[0.03] text-zinc-300 hover:border-white/30'
                     }`}
                   >
-                    <div className="text-sm font-bold">{type.label}</div>
-                    <div className="mt-1 text-xs text-zinc-400">Starts ~{type.baseWeeks} weeks</div>
+                    <div className="text-[13px] sm:text-sm font-bold">{type.label}</div>
+                    <div className="mt-0.5 sm:mt-1 text-[11px] sm:text-xs text-zinc-400">
+                      Starts ~{type.baseWeeks} weeks
+                    </div>
                   </button>
                 );
               })}
@@ -95,7 +97,7 @@ export default function ProjectEstimator({ onLockEstimate }) {
           </div>
 
           <div>
-            <p className="text-xs font-bold uppercase tracking-wider text-zinc-400 mb-3">
+            <p className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-zinc-400 mb-2.5 sm:mb-3">
               2. Include Add-On Modules
             </p>
             <div className="flex flex-wrap gap-2">
@@ -106,14 +108,14 @@ export default function ProjectEstimator({ onLockEstimate }) {
                     key={addon.id}
                     type="button"
                     onClick={() => toggleAddon(addon.id)}
-                    className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-2 text-xs font-semibold transition-all cursor-pointer ${
+                    className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 sm:px-3.5 sm:py-2 text-[11px] sm:text-xs font-semibold transition-all cursor-pointer ${
                       checked
                         ? 'border-[#5CE614] bg-[#5CE614]/20 text-[#65F31B]'
                         : 'border-white/15 bg-white/[0.03] text-zinc-300 hover:border-white/30'
                     }`}
                   >
                     <CheckCircle2
-                      className={`h-3.5 w-3.5 ${checked ? 'text-[#65F31B]' : 'text-zinc-500'}`}
+                      className={`h-3.5 w-3.5 shrink-0 ${checked ? 'text-[#65F31B]' : 'text-zinc-500'}`}
                     />
                     {addon.label}
                   </button>
@@ -127,22 +129,22 @@ export default function ProjectEstimator({ onLockEstimate }) {
           variant="slide-left"
           delay={140}
           duration={700}
-          className="lg:col-span-5 rounded-2xl border-2 border-[#5CE614] bg-white p-6 sm:p-7 space-y-6 text-[#0A0A0A] shadow-xl"
+          className="lg:col-span-5 rounded-2xl border-2 border-[#5CE614] bg-white p-5 sm:p-7 space-y-5 sm:space-y-6 text-[#0A0A0A] shadow-xl"
         >
-          <div className="flex items-center justify-between border-b border-zinc-200 pb-4">
-            <span className="text-xs font-bold uppercase tracking-wider text-zinc-500">
+          <div className="flex items-center justify-between gap-2 border-b border-zinc-200 pb-3.5 sm:pb-4">
+            <span className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-zinc-500">
               Estimated Investment
             </span>
-            <span className="rounded-full bg-[#0A0A0A] px-2.5 py-0.5 text-[11px] font-bold text-[#65F31B]">
+            <span className="rounded-full bg-[#0A0A0A] px-2.5 py-0.5 text-[10px] sm:text-[11px] font-bold text-[#65F31B] shrink-0">
               Milestone Ready
             </span>
           </div>
 
           <div>
-            <div className="text-2xl sm:text-3xl font-extrabold text-[#0A0A0A] font-display">
+            <div className="text-[1.45rem] sm:text-3xl font-extrabold text-[#0A0A0A] font-display tracking-tight">
               ₹{minCost.toLocaleString('en-IN')} – ₹{maxCost.toLocaleString('en-IN')}
             </div>
-            <p className="mt-2 text-sm text-[#2E8B00] font-bold">
+            <p className="mt-1.5 text-xs sm:text-sm text-[#2E8B00] font-bold">
               Estimated Delivery: {totalWeeks} – {totalWeeks + 2} Weeks
             </p>
           </div>

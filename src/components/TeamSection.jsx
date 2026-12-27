@@ -13,26 +13,26 @@ export default function TeamSection({ compact = false, members }) {
       className={
         compact
           ? ''
-          : 'relative overflow-hidden bg-white-watermark py-16 sm:py-22 border-y border-zinc-200'
+          : 'relative overflow-hidden bg-white-watermark py-14 sm:py-22 border-y border-zinc-200'
       }
     >
       {!compact && <WhiteWatermarkLayer />}
 
       <div className={compact ? 'relative' : 'relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8'}>
-        <Reveal variant="fade-up" className="max-w-2xl">
-          <p className="inline-flex items-center gap-1.5 rounded-full bg-[#0A0A0A] px-3 py-1 text-[11px] font-bold uppercase tracking-widest text-[#65F31B]">
+        <Reveal variant="fade-up" className="max-w-2xl text-center sm:text-left mx-auto sm:mx-0">
+          <p className="inline-flex items-center gap-1.5 rounded-full bg-[#0A0A0A] px-3.5 py-1 text-[10px] sm:text-[11px] font-bold uppercase tracking-widest text-[#65F31B]">
             <Sparkles className="h-3.5 w-3.5" />
             The People Behind techAyask
           </p>
-          <h2 className="mt-3 text-3xl font-extrabold text-[#0A0A0A] sm:text-4xl">
+          <h2 className="mt-3 text-[1.75rem] leading-[1.18] font-extrabold text-[#0A0A0A] sm:text-4xl">
             Meet Our Dedicated Team
           </h2>
-          <p className="mt-2.5 text-sm sm:text-base text-zinc-600">
+          <p className="mt-2.5 text-[13px] sm:text-base text-zinc-600">
             Work directly with the founders, designers, and engineers building your product.
           </p>
         </Reveal>
 
-        <div className="mt-10 flex flex-wrap justify-center gap-5">
+        <div className="mt-8 sm:mt-10 flex flex-wrap justify-center gap-4 sm:gap-5">
           {teamList.map((member, idx) => (
             <Reveal
               key={member._id || member.name}

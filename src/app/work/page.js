@@ -20,33 +20,35 @@ export default function WorkPage() {
 
   return (
     <div>
-      <section className="relative overflow-hidden bg-dark-circuit-grid text-white py-16 sm:py-20 border-b-4 border-[#5CE614]">
+      <section className="relative overflow-hidden bg-dark-circuit-grid text-white py-12 sm:py-20 border-b-4 border-[#5CE614]">
         <DarkCircuitLayer />
-        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 max-w-3xl">
-          <p className="text-xs font-bold uppercase tracking-widest text-[#65F31B]">
-            Portfolio &amp; Case Studies
-          </p>
-          <h1 className="mt-2 text-3xl font-extrabold text-white sm:text-5xl">
-            Solutions Built for Real Business Needs
-          </h1>
-          <p className="mt-4 text-sm sm:text-base text-zinc-300">
-            Explore how techAyask helps businesses modernize websites, streamline operations, and
-            convert more customers online.
-          </p>
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="max-w-3xl text-center sm:text-left mx-auto sm:mx-0">
+            <p className="text-[11px] sm:text-xs font-bold uppercase tracking-widest text-[#65F31B]">
+              Portfolio &amp; Case Studies
+            </p>
+            <h1 className="mt-2 text-[1.9rem] leading-[1.15] font-extrabold text-white sm:text-5xl">
+              Solutions Built for Real Business Needs
+            </h1>
+            <p className="mt-3.5 text-[13px] sm:text-base text-zinc-300">
+              Explore how techAyask helps businesses modernize websites, streamline operations, and
+              convert more customers online.
+            </p>
+          </div>
         </div>
       </section>
 
-      <section className="relative overflow-hidden bg-white-watermark py-16 sm:py-24">
+      <section className="relative overflow-hidden bg-white-watermark py-12 sm:py-24">
         <WhiteWatermarkLayer />
 
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-wrap gap-2">
+          <div className="flex overflow-x-auto no-scrollbar pb-1 sm:flex-wrap gap-2">
             {industries.map((ind) => (
               <button
                 key={ind}
                 type="button"
                 onClick={() => setSelectedIndustry(ind)}
-                className={`rounded-full px-4 py-2 text-xs font-bold transition-all cursor-pointer ${
+                className={`rounded-full px-4 py-2 text-xs font-bold whitespace-nowrap shrink-0 transition-all cursor-pointer ${
                   selectedIndustry === ind
                     ? 'bg-[#0A0A0A] text-[#65F31B] shadow-md'
                     : 'border border-zinc-300 bg-white text-zinc-700 hover:border-[#0A0A0A]'
@@ -57,7 +59,7 @@ export default function WorkPage() {
             ))}
           </div>
 
-          <div className="mt-10 grid gap-6 md:grid-cols-2">
+          <div className="mt-7 sm:mt-10 grid gap-5 sm:gap-6 md:grid-cols-2">
             {filtered.map((cs, idx) => (
               <Reveal
                 key={cs._id || cs.slug}
@@ -66,26 +68,30 @@ export default function WorkPage() {
                 duration={650}
                 className="flex"
               >
-                <article className="w-full rounded-2xl border border-zinc-200 bg-white p-6 sm:p-8 shadow-sm flex flex-col justify-between hover:-translate-y-1 hover:border-[#5CE614] hover:shadow-lg transition-all">
+                <article className="w-full rounded-2xl border border-zinc-200 bg-white p-5 sm:p-8 shadow-sm flex flex-col justify-between hover:-translate-y-1 hover:border-[#5CE614] hover:shadow-lg transition-all">
                   <div>
                     {cs.image && (
                       <img
                         src={cs.image}
                         alt={cs.title}
-                        className="mb-5 h-44 w-full rounded-xl object-cover border border-zinc-100"
+                        className="mb-4 sm:mb-5 h-44 w-full rounded-xl object-cover border border-zinc-100"
                       />
                     )}
-                    <div className="flex items-center justify-between text-xs">
-                      <span className="rounded-full bg-[#0A0A0A] px-3 py-1 font-bold text-[#65F31B]">
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                      <span className="rounded-full bg-[#0A0A0A] px-3 py-1 text-[11px] font-bold text-[#65F31B]">
                         {cs.industry} · {cs.category}
                       </span>
-                      <span className="font-mono-code text-zinc-500">{cs.duration}</span>
+                      <span className="font-mono-code text-[11px] text-zinc-500">{cs.duration}</span>
                     </div>
-                    <h2 className="mt-4 text-2xl font-extrabold text-[#0A0A0A]">{cs.title}</h2>
+                    <h2 className="mt-4 text-xl sm:text-2xl font-extrabold text-[#0A0A0A] leading-snug">
+                      {cs.title}
+                    </h2>
                     <p className="mt-1 text-xs font-semibold text-zinc-500">Client: {cs.client}</p>
-                    <p className="mt-3 text-sm leading-relaxed text-zinc-600">{cs.summary}</p>
+                    <p className="mt-3 text-[13px] sm:text-sm leading-relaxed text-zinc-600">
+                      {cs.summary}
+                    </p>
 
-                    <div className="mt-5 grid grid-cols-3 gap-3 rounded-xl border border-zinc-200 bg-zinc-50 p-4">
+                    <div className="mt-5 grid grid-cols-3 gap-2 sm:gap-3 rounded-xl border border-zinc-200 bg-zinc-50 p-3 sm:p-4 text-center">
                       {(cs.metrics || []).map((m) => (
                         <div key={m.label}>
                           <div className="text-sm sm:text-base font-extrabold text-[#0A0A0A]">

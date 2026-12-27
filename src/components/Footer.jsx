@@ -15,16 +15,16 @@ export default function Footer({ settings, onOpenConsultation }) {
       <DarkCircuitLayer />
 
       <div className="relative mx-auto max-w-7xl px-4 pt-12 pb-8 sm:px-6 sm:pt-16 sm:pb-10 lg:px-8">
-        <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
-          <div className="lg:col-span-4 space-y-5">
+        <div className="grid gap-9 lg:grid-cols-12 lg:gap-8">
+          <div className="lg:col-span-4 space-y-4 text-center lg:text-left">
             <Link href="/" className="inline-block">
               <TechayaskLogo dark showTagline size="md" />
             </Link>
-            <p className="max-w-sm text-sm leading-relaxed text-zinc-400">
+            <p className="mx-auto lg:mx-0 max-w-sm text-[13px] sm:text-sm leading-relaxed text-zinc-400">
               Full-cycle web &amp; software engineering partner delivering high-converting websites,
               e-commerce stores, mobile apps, and custom software with 100% IP ownership.
             </p>
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap justify-center lg:justify-start gap-2">
               {['NDA Protected', '99.95% SLA', '100% IP Rights'].map((badge) => (
                 <span
                   key={badge}
@@ -37,7 +37,7 @@ export default function Footer({ settings, onOpenConsultation }) {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-6 sm:gap-8 lg:col-span-5">
+          <div className="grid grid-cols-2 gap-6 sm:gap-8 border-t border-white/10 pt-7 lg:border-0 lg:pt-0 lg:col-span-5">
             <div className="space-y-3.5">
               <h4 className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-[#65F31B]">
                 Services

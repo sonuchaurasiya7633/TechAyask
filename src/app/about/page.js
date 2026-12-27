@@ -68,32 +68,33 @@ export default function AboutPage() {
   return (
     <div>
       {/* 1. EXECUTIVE DARK HERO */}
-      <section className="relative overflow-hidden bg-dark-circuit-grid text-white pt-16 pb-20 sm:pt-22 sm:pb-26 border-b-4 border-[#5CE614]">
+      <section className="relative overflow-hidden bg-dark-circuit-grid text-white pt-12 pb-14 sm:pt-22 sm:pb-26 border-b-4 border-[#5CE614]">
         <DarkCircuitLayer />
         <div className="pointer-events-none absolute -top-24 right-1/4 h-[380px] w-[480px] rounded-full bg-[#5CE614]/12 blur-[130px]" />
 
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl space-y-6">
+          <div className="max-w-3xl space-y-5 text-center sm:text-left mx-auto sm:mx-0">
             <div className="inline-flex items-center gap-3 animate-hero-1">
-              <span className="h-px w-8 bg-[#5CE614]" />
-              <span className="font-mono-code text-[11px] font-bold uppercase tracking-[0.26em] text-[#65F31B]">
+              <span className="h-px w-6 sm:w-8 bg-[#5CE614]" />
+              <span className="font-mono-code text-[11px] font-bold uppercase tracking-[0.22em] sm:tracking-[0.26em] text-[#65F31B]">
                 About techAyask
               </span>
+              <span className="h-px w-6 bg-[#5CE614] sm:hidden" />
             </div>
 
-            <h1 className="animate-hero-2 text-3xl font-extrabold leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-[3.4rem]">
+            <h1 className="animate-hero-2 text-[1.95rem] font-extrabold leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-[3.4rem]">
               Built on Engineering Discipline.{' '}
               <span className="brand-gradient-text">Driven by Real Results.</span>
             </h1>
 
-            <p className="animate-hero-3 max-w-2xl text-sm sm:text-base lg:text-lg leading-relaxed text-zinc-300">
+            <p className="animate-hero-3 max-w-2xl text-[13px] sm:text-base lg:text-lg leading-relaxed text-zinc-300">
               techAyask is a dedicated web and software engineering team helping businesses build
               high-trust digital products — from corporate websites and e-commerce stores to custom
               web applications and mobile apps.
             </p>
           </div>
 
-          <div className="animate-hero-4 mt-12 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+          <div className="animate-hero-4 mt-9 sm:mt-12 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
             {[
               { icon: Lock, value: '100%', label: 'Code & IP Ownership' },
               { icon: Briefcase, value: 'End-to-End', label: 'Design, Build & Deploy' },
@@ -102,13 +103,13 @@ export default function AboutPage() {
             ].map((item) => (
               <div
                 key={item.label}
-                className="rounded-2xl border border-white/12 bg-white/[0.04] p-4 sm:p-5 backdrop-blur-sm hover:border-[#5CE614]/50 transition-colors"
+                className="rounded-2xl border border-white/12 bg-white/[0.04] p-4 sm:p-5 text-center sm:text-left backdrop-blur-sm hover:border-[#5CE614]/50 transition-colors"
               >
-                <item.icon className="h-5 w-5 text-[#65F31B]" />
-                <div className="mt-3 text-xl sm:text-2xl font-extrabold text-white font-display">
+                <item.icon className="h-5 w-5 text-[#65F31B] mx-auto sm:mx-0" />
+                <div className="mt-2.5 sm:mt-3 text-lg sm:text-2xl font-extrabold text-white font-display">
                   {item.value}
                 </div>
-                <div className="mt-0.5 text-xs text-zinc-400">{item.label}</div>
+                <div className="mt-0.5 text-[11px] sm:text-xs text-zinc-400">{item.label}</div>
               </div>
             ))}
           </div>
@@ -116,16 +117,19 @@ export default function AboutPage() {
       </section>
 
       {/* 2. DEDICATED FOUNDER SPOTLIGHT SECTION */}
-      <section className="relative overflow-hidden bg-white-watermark py-16 sm:py-24 border-b border-zinc-200">
+      <section className="relative overflow-hidden bg-white-watermark py-14 sm:py-24 border-b border-zinc-200">
         <WhiteWatermarkLayer />
 
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <Reveal variant="fade-up" className="max-w-2xl mb-10 sm:mb-12">
-            <p className="inline-flex items-center gap-1.5 rounded-full bg-[#0A0A0A] px-3 py-1 text-[11px] font-bold uppercase tracking-widest text-[#65F31B]">
+          <Reveal
+            variant="fade-up"
+            className="max-w-2xl mb-8 sm:mb-12 text-center sm:text-left mx-auto sm:mx-0"
+          >
+            <p className="inline-flex items-center gap-1.5 rounded-full bg-[#0A0A0A] px-3.5 py-1 text-[10px] sm:text-[11px] font-bold uppercase tracking-widest text-[#65F31B]">
               <Sparkles className="h-3.5 w-3.5" />
               Founder’s Desk
             </p>
-            <h2 className="mt-3 text-3xl font-extrabold text-[#0A0A0A] sm:text-4xl">
+            <h2 className="mt-3 text-[1.75rem] leading-[1.18] font-extrabold text-[#0A0A0A] sm:text-4xl">
               Meet Our Founder
             </h2>
           </Reveal>
@@ -242,16 +246,16 @@ export default function AboutPage() {
       </section>
 
       {/* 3. CORE LEADERSHIP & ENGINEERING TEAM */}
-      <section className="relative overflow-hidden bg-zinc-50 py-16 sm:py-22 border-b border-zinc-200">
+      <section className="relative overflow-hidden bg-zinc-50 py-14 sm:py-22 border-b border-zinc-200">
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <Reveal variant="fade-up" className="max-w-2xl">
-            <p className="inline-block rounded-full bg-[#0A0A0A] px-3 py-1 text-[11px] font-bold uppercase tracking-widest text-[#65F31B]">
+          <Reveal variant="fade-up" className="max-w-2xl text-center sm:text-left mx-auto sm:mx-0">
+            <p className="inline-block rounded-full bg-[#0A0A0A] px-3.5 py-1 text-[10px] sm:text-[11px] font-bold uppercase tracking-widest text-[#65F31B]">
               Core Leadership &amp; Engineering
             </p>
-            <h2 className="mt-3 text-3xl font-extrabold text-[#0A0A0A] sm:text-4xl">
+            <h2 className="mt-3 text-[1.75rem] leading-[1.18] font-extrabold text-[#0A0A0A] sm:text-4xl">
               The Team Driving Every Launch
             </h2>
-            <p className="mt-2.5 text-sm sm:text-base text-zinc-600">
+            <p className="mt-2.5 text-[13px] sm:text-base text-zinc-600">
               Dedicated co-founders, designers, and developers working together from design to
               deployment.
             </p>
@@ -323,11 +327,11 @@ export default function AboutPage() {
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-10 lg:grid-cols-12 items-start">
             <div className="lg:col-span-7 space-y-6">
-              <Reveal variant="fade-up">
-                <p className="text-xs font-bold uppercase tracking-widest text-[#65F31B]">
+              <Reveal variant="fade-up" className="text-center sm:text-left">
+                <p className="text-[11px] sm:text-xs font-bold uppercase tracking-widest text-[#65F31B]">
                   How We Work
                 </p>
-                <h2 className="mt-2 text-3xl font-extrabold text-white sm:text-4xl">
+                <h2 className="mt-2 text-[1.75rem] leading-[1.18] font-extrabold text-white sm:text-4xl">
                   Principles We Stand Behind
                 </h2>
               </Reveal>

@@ -51,21 +51,25 @@ export default function ContactPage() {
 
   return (
     <div>
-      <section className="relative overflow-hidden bg-dark-circuit-grid text-white py-14 sm:py-18 border-b-4 border-[#5CE614]">
+      <section className="relative overflow-hidden bg-dark-circuit-grid text-white py-12 sm:py-18 border-b-4 border-[#5CE614]">
         <DarkCircuitLayer />
-        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 max-w-3xl">
-          <p className="text-xs font-bold uppercase tracking-widest text-[#65F31B]">Quick Contact</p>
-          <h1 className="mt-2 text-3xl font-extrabold text-white sm:text-5xl">
-            Let’s Discuss Your Project
-          </h1>
-          <p className="mt-3 text-sm sm:text-base text-zinc-300">
-            Drop your details below — takes under 20 seconds. Our team replies within 4 business
-            hours.
-          </p>
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="max-w-3xl text-center sm:text-left mx-auto sm:mx-0">
+            <p className="text-[11px] sm:text-xs font-bold uppercase tracking-widest text-[#65F31B]">
+              Quick Contact
+            </p>
+            <h1 className="mt-2 text-[1.95rem] leading-[1.15] font-extrabold text-white sm:text-5xl">
+              Let’s Discuss Your Project
+            </h1>
+            <p className="mt-3 text-[13px] sm:text-base text-zinc-300">
+              Drop your details below — takes under 20 seconds. Our team replies within 4 business
+              hours.
+            </p>
+          </div>
         </div>
       </section>
 
-      <section className="relative overflow-hidden bg-white-watermark py-14 sm:py-20">
+      <section className="relative overflow-hidden bg-white-watermark py-12 sm:py-20">
         <WhiteWatermarkLayer />
 
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

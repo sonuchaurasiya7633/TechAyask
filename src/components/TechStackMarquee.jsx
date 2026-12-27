@@ -192,12 +192,12 @@ function MarqueeRow({ items, trackClass }) {
 
 export default function TechStackMarquee() {
   return (
-    <section className="relative overflow-hidden bg-white-watermark py-20 sm:py-24 border-t border-zinc-200">
+    <section className="relative overflow-hidden bg-white-watermark py-14 sm:py-24 border-t border-zinc-200">
       <WhiteWatermarkLayer />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal variant="fade-up" className="mx-auto max-w-2xl text-center">
-          <h2 className="text-3xl font-extrabold text-[#0A0A0A] sm:text-4xl lg:text-5xl">
+          <h2 className="text-[1.75rem] leading-[1.18] font-extrabold text-[#0A0A0A] sm:text-4xl lg:text-5xl">
             The stack we <span className="brand-gradient-text">build on</span>
           </h2>
           <p className="mt-4 text-sm sm:text-base leading-relaxed text-zinc-600">

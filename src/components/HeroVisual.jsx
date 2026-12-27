@@ -14,14 +14,14 @@ export default function HeroVisual() {
   return (
     <div
       onClick={handleTap}
-      className={`mascot-group group relative mx-auto w-full max-w-[440px] lg:max-w-[480px] select-none py-4 cursor-pointer ${
+      className={`mascot-group group relative mx-auto w-full max-w-[330px] sm:max-w-[430px] lg:max-w-[480px] select-none py-3 sm:py-4 cursor-pointer ${
         tappedWave ? 'is-waving' : ''
       }`}
     >
-      <div className="pointer-events-none absolute inset-6 rounded-full bg-[#5CE614]/18 blur-[70px] transition-opacity duration-500 group-hover:bg-[#5CE614]/28" />
+      <div className="pointer-events-none absolute inset-6 rounded-full bg-[#5CE614]/18 blur-[65px] transition-opacity duration-500 group-hover:bg-[#5CE614]/28" />
 
       <div
-        className={`pointer-events-none absolute left-1/2 -translate-x-1/2 top-0 sm:top-2 z-30 origin-bottom transition-all duration-300 ease-out ${
+        className={`pointer-events-none absolute left-1/2 -translate-x-1/2 -top-1 sm:top-2 z-30 origin-bottom transition-all duration-300 ease-out ${
           tappedWave
             ? 'scale-100 opacity-100 translate-y-0'
             : 'scale-75 opacity-0 translate-y-1 group-hover:scale-100 group-hover:opacity-100 group-hover:translate-y-0'
@@ -34,7 +34,7 @@ export default function HeroVisual() {
       </div>
 
       <div className="relative z-10 flex items-center justify-center px-4">
-        <div className="relative w-[88%] sm:w-[92%] animate-float-slow transition-transform duration-300 group-hover:scale-[1.02]">
+        <div className="relative w-[86%] sm:w-[92%] animate-float-slow transition-transform duration-300 group-hover:scale-[1.02]">
           <img
             src="/hero-body.png"
             alt="techAyask 3D Software Developer Mascot"
@@ -61,7 +61,7 @@ export default function HeroVisual() {
       </div>
 
       <div
-        className="animate-float-slow absolute left-0 sm:left-1 top-2 sm:top-3 z-20 scale-[0.84] sm:scale-100 origin-top-left rounded-xl border border-white/15 bg-[#121418]/95 p-2.5 sm:p-3 shadow-2xl backdrop-blur-md"
+        className="animate-float-slow absolute left-0 sm:left-1 top-3 z-20 scale-[0.76] sm:scale-100 origin-top-left rounded-xl border border-white/15 bg-[#121418]/95 p-2.5 sm:p-3 shadow-2xl backdrop-blur-md"
         style={{ animationDelay: '0s', animationDuration: '5.5s' }}
       >
         <div className="flex items-center gap-1 mb-2">
@@ -79,7 +79,7 @@ export default function HeroVisual() {
       </div>
 
       <div
-        className="animate-float-slow absolute right-0 sm:right-2 top-1 sm:top-2 z-20 scale-[0.84] sm:scale-100 origin-top-right rounded-xl border border-zinc-200 bg-white px-3 sm:px-3.5 py-2 sm:py-2.5 shadow-2xl"
+        className="animate-float-slow absolute right-0 sm:right-2 top-3 sm:top-2 z-20 scale-[0.76] sm:scale-100 origin-top-right rounded-xl border border-zinc-200 bg-white px-3 sm:px-3.5 py-2 sm:py-2.5 shadow-2xl"
         style={{ animationDelay: '1.1s', animationDuration: '6.2s' }}
       >
         <div className="flex items-end gap-1.5 h-8">
@@ -91,7 +91,7 @@ export default function HeroVisual() {
       </div>
 
       <div
-        className="animate-float-slow absolute left-0 top-[44%] z-20 scale-[0.82] sm:scale-100 origin-left rounded-xl border border-zinc-200 bg-white p-2.5 shadow-2xl w-26 sm:w-28"
+        className="animate-float-slow absolute left-0 top-[46%] z-20 scale-[0.74] sm:scale-100 origin-left rounded-xl border border-zinc-200 bg-white p-2.5 shadow-2xl w-26 sm:w-28"
         style={{ animationDelay: '0.6s', animationDuration: '5.8s' }}
       >
         <div className="flex items-center justify-between mb-1.5">
@@ -109,7 +109,7 @@ export default function HeroVisual() {
       </div>
 
       <div
-        className="animate-float-slow absolute right-0 top-[48%] z-20 scale-[0.85] sm:scale-100 origin-right rounded-xl border border-zinc-200 bg-white px-2.5 sm:px-3 py-1.5 sm:py-2 shadow-2xl text-[#0A0A0A]"
+        className="animate-float-slow absolute right-0 top-[50%] z-20 scale-[0.78] sm:scale-100 origin-right rounded-xl border border-zinc-200 bg-white px-2.5 sm:px-3 py-1.5 sm:py-2 shadow-2xl text-[#0A0A0A]"
         style={{ animationDelay: '1.6s', animationDuration: '6s' }}
       >
         <div className="text-[10px] font-extrabold tracking-wider text-[#0A0A0A]">SEO</div>
@@ -120,10 +120,10 @@ export default function HeroVisual() {
       </div>
 
       <div
-        className="animate-float-slow absolute right-3 sm:right-6 bottom-4 sm:bottom-6 z-20 flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full border-2 border-[#5CE614] bg-[#0A0A0A] text-[#65F31B] shadow-xl"
+        className="animate-float-slow absolute right-2 sm:right-6 bottom-3 sm:bottom-6 z-20 flex h-8 w-8 sm:h-10 sm:w-10 items-center justify-center rounded-full border-2 border-[#5CE614] bg-[#0A0A0A] text-[#65F31B] shadow-xl"
         style={{ animationDelay: '0.9s', animationDuration: '5.2s' }}
       >
-        <Target className="h-5 w-5" />
+        <Target className="h-4 w-4 sm:h-5 sm:w-5" />
       </div>
     </div>
   );
