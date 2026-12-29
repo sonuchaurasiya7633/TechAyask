@@ -6,7 +6,7 @@ export default function robots() {
       {
         userAgent: '*',
         allow: '/',
-        disallow: ['/cms', '/cms/', '/api/', '/_next/'],
+        disallow: ['/cms', '/cms/', '/api/'],
       },
     ],
     sitemap: `${SITE_URL}/sitemap.xml`,

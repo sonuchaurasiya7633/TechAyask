@@ -16,7 +16,7 @@ export function GlobalJsonLd() {
         url: SITE_URL,
         logo: {
           '@type': 'ImageObject',
-          url: `${SITE_URL}/techayask.png`,
+          url: `${SITE_URL}/icon-512.png`,
           width: 512,
           height: 512,
         },
@@ -81,6 +81,7 @@ export function GlobalJsonLd() {
         '@id': `${SITE_URL}/#website`,
         url: SITE_URL,
         name: 'techAyask',
+        alternateName: ['TechAyask', 'techayask.com'],
         description:
           'Build • Innovate • Grow — Custom Websites, E-Commerce, CRM/ERP Software & Mobile Apps.',
         publisher: { '@id': `${SITE_URL}/#organization` },

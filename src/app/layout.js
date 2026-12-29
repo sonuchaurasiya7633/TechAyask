@@ -37,11 +37,11 @@ export const viewport = {
 export const metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'techAyask — Web Development, Custom Software & Mobile App Company in India',
+    default: 'techAyask — Web Development & Custom Software Company',
     template: '%s | techAyask',
   },
   description:
-    'techAyask builds fast, high-converting business websites, e-commerce stores, custom web applications, CRM/ERP dashboards, Android & iOS apps, and AI automations with transparent INR pricing and 100% source code ownership.',
+    'techAyask builds high-converting business websites, e-commerce stores, custom CRM/ERP web apps & mobile apps in India with transparent INR pricing.',
   applicationName: 'techAyask',
   keywords: [
     'techAyask',
@@ -112,10 +112,14 @@ export const metadata = {
     : {}),
   icons: {
     icon: [
+      { url: '/favicon.ico', sizes: 'any' },
+      { url: '/favicon-48x48.png', type: 'image/png', sizes: '48x48' },
+      { url: '/favicon-96x96.png', type: 'image/png', sizes: '96x96' },
+      { url: '/icon-192.png', type: 'image/png', sizes: '192x192' },
       { url: '/icon.svg', type: 'image/svg+xml' },
-      { url: '/techayask.png', type: 'image/png' },
     ],
-    apple: [{ url: '/techayask.png' }],
+    shortcut: ['/favicon.ico'],
+    apple: [{ url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
   },
 };
 
