@@ -101,6 +101,11 @@ export default function Footer({ settings, onOpenConsultation }) {
                     Contact
                   </Link>
                 </li>
+                <li>
+                  <Link href="/privacy" className="hover:text-[#65F31B] transition-colors">
+                    Privacy Policy
+                  </Link>
+                </li>
               </ul>
             </div>
           </div>
@@ -146,7 +151,12 @@ export default function Footer({ settings, onOpenConsultation }) {
           <p className="italic font-medium text-white">
             Together We Build <span className="text-[#65F31B] font-bold">Better</span>
           </p>
-          <p>© {new Date().getFullYear()} techAyask. All rights reserved.</p>
+          <p>
+            © {new Date().getFullYear()} techAyask. All rights reserved. ·{' '}
+            <Link href="/privacy" className="hover:text-[#65F31B] underline-offset-4 hover:underline">
+              Privacy Policy
+            </Link>
+          </p>
         </div>
       </div>
     </footer>

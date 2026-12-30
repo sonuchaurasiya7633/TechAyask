@@ -1,6 +1,7 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useRef } from 'react';
+import Link from 'next/link';
 import { Mail, Phone, MapPin, ShieldCheck, Clock, Send, CheckCircle2 } from 'lucide-react';
 import { apiRequest } from '@/lib/api';
 import { useSite } from '@/context/SiteContext';
@@ -26,7 +27,9 @@ export default function ContactPage() {
     email: '',
     service: 'Business Website',
     brief: '',
+    company_website: '',
   });
+  const startedAtRef = useRef(Date.now());
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
   const [result, setResult] = useState(null);
@@ -38,10 +41,18 @@ export default function ContactPage() {
     try {
       const res = await apiRequest('/api/public/leads', {
         method: 'POST',
-        body: form,
+        body: { ...form, _startedAt: startedAtRef.current },
       });
       setResult(res);
-      setForm({ name: '', phone: '', email: '', service: 'Business Website', brief: '' });
+      setForm({
+        name: '',
+        phone: '',
+        email: '',
+        service: 'Business Website',
+        brief: '',
+        company_website: '',
+      });
+      startedAtRef.current = Date.now();
     } catch (err) {
       setError(err.message);
     } finally {
@@ -223,6 +234,23 @@ export default function ContactPage() {
                     </p>
                   )}
 
+                  {/* Invisible anti-spam honeypot field — never visible to real visitors */}
+                  <div
+                    aria-hidden="true"
+                    style={{ position: 'absolute', left: '-9999px', width: '1px', height: '1px', overflow: 'hidden' }}
+                  >
+                    <label htmlFor="contact_company_website">Company Website</label>
+                    <input
+                      id="contact_company_website"
+                      name="company_website"
+                      type="text"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      value={form.company_website}
+                      onChange={(e) => setForm({ ...form, company_website: e.target.value })}
+                    />
+                  </div>
+
                   <button
                     type="submit"
                     disabled={submitting}
@@ -231,6 +259,14 @@ export default function ContactPage() {
                     <Send className="h-4 w-4" />
                     {submitting ? 'Sending...' : 'Get Free Quote & Callback'}
                   </button>
+
+                  <p className="text-center text-[11px] text-zinc-500">
+                    Your details are encrypted &amp; strictly private. Read our{' '}
+                    <Link href="/privacy" className="font-semibold text-[#0A0A0A] underline hover:text-[#2E8B00]">
+                      Privacy Policy
+                    </Link>
+                    .
+                  </p>
                 </form>
               )}
             </Reveal>

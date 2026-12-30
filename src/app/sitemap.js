@@ -34,5 +34,11 @@ export default function sitemap() {
       changeFrequency: 'monthly',
       priority: 0.85,
     },
+    {
+      url: `${SITE_URL}/privacy`,
+      lastModified: now,
+      changeFrequency: 'yearly',
+      priority: 0.4,
+    },
   ];
 }

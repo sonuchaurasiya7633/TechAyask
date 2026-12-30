@@ -1,6 +1,7 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
+import Link from 'next/link';
 import { X, CheckCircle2, Clock, Send, ShieldCheck } from 'lucide-react';
 import { apiRequest } from '@/lib/api';
 
@@ -21,13 +22,16 @@ export default function ConsultationModal({ isOpen, onClose, initialContext }) {
     budget: '',
     timeline: '',
     brief: '',
+    company_website: '',
   });
+  const startedAtRef = useRef(Date.now());
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState(null);
 
   useEffect(() => {
     if (isOpen) {
+      startedAtRef.current = Date.now();
       setError('');
       setSuccess(null);
       if (initialContext) {
@@ -51,7 +55,7 @@ export default function ConsultationModal({ isOpen, onClose, initialContext }) {
     try {
       const res = await apiRequest('/api/public/leads', {
         method: 'POST',
-        body: form,
+        body: { ...form, _startedAt: startedAtRef.current },
       });
       setSuccess(res);
     } catch (err) {
@@ -164,6 +168,23 @@ export default function ConsultationModal({ isOpen, onClose, initialContext }) {
                 </p>
               )}
 
+              {/* Invisible anti-spam honeypot field */}
+              <div
+                aria-hidden="true"
+                style={{ position: 'absolute', left: '-9999px', width: '1px', height: '1px', overflow: 'hidden' }}
+              >
+                <label htmlFor="modal_company_website">Company Website</label>
+                <input
+                  id="modal_company_website"
+                  name="company_website"
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={form.company_website}
+                  onChange={(e) => setForm({ ...form, company_website: e.target.value })}
+                />
+              </div>
+
               <button
                 type="submit"
                 disabled={submitting}
@@ -174,8 +195,17 @@ export default function ConsultationModal({ isOpen, onClose, initialContext }) {
               </button>
 
               <p className="flex items-center justify-center gap-1.5 text-[11px] text-zinc-500">
-                <ShieldCheck className="h-3.5 w-3.5 text-[#2E8B00]" />
-                100% private. No spam calls.
+                <ShieldCheck className="h-3.5 w-3.5 text-[#2E8B00] shrink-0" />
+                <span>
+                  100% private.{' '}
+                  <Link
+                    href="/privacy"
+                    onClick={onClose}
+                    className="font-semibold text-[#0A0A0A] underline hover:text-[#2E8B00]"
+                  >
+                    Privacy Policy
+                  </Link>
+                </span>
               </p>
             </form>
           </>
